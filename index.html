@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f4a96">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://graph.microsoft.com https://login.microsoftonline.com; frame-src https://login.microsoftonline.com; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>REMWO Apps</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#e6ecf4;color:#16202b;font:16px/1.5 "Nirmala UI","Noto Sans Devanagari",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;color:#fff;background:linear-gradient(120deg,#0f4a96,#1757ac);box-shadow:0 3px 10px #0f2a5055}
+header img{border-radius:8px}
+#name{font-size:18px;font-weight:800;white-space:nowrap}
+#ver{background:#ffd84a;color:#16202b;border-radius:6px;padding:1px 7px;font-size:13px;font-weight:700}
+#who{margin-left:auto;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#who[hidden]+#lang{margin-left:auto}
+.gold{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;text-decoration:none;color:#16202b;font:700 12px/1 inherit;font-family:inherit;background:linear-gradient(#ffe58a,#ffd84a 45%,#f2a600);border-radius:10px;box-shadow:inset 0 1px 0 #fff9,0 2px 5px #0005;width:34px;height:34px;flex:none}
+.gold.big{width:auto;height:44px;padding:0 20px;font-size:16px}
+.gold:hover{box-shadow:inset 0 1px 0 #fff9,0 3px 9px #0007}
+.plain{display:inline-flex;align-items:center;height:44px;padding:0 16px;border:1px solid #b5c4d8;border-radius:10px;background:#fff;color:#0f4a96;font:600 15px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid #f2a600;outline-offset:2px}
+[hidden]{display:none!important}
+main{max-width:1100px;margin:auto;padding:28px 16px}
+h1{font-size:22px;margin:0 0 14px}
+.panel,.card{background:linear-gradient(#fff,#f6f9fd);border:1px solid #d3deec;border-radius:16px;box-shadow:inset 0 1px 0 #fff,0 6px 16px #16325a26}
+.panel{max-width:560px;margin:6vh auto 0;padding:28px}
+.panel p{margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.card{display:flex;gap:18px;padding:20px}
+.card img{border-radius:16px;box-shadow:0 4px 10px #16325a40;flex:none}
+.txt{min-width:0}
+.kind{color:#0f4a96;font-weight:700;font-size:14px}
+h2{font-size:18px;line-height:1.35;margin:2px 0 14px;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.wait{text-align:center;margin-top:12vh}
+@media(max-width:520px){.card{flex-direction:column}#who{max-width:28vw}}
+</style>
+</head>
+<body>
+<header><img src="icon-192.png" alt="" width="36" height="36"><span id="name">REMWO Apps</span><span id="ver"></span><span id="who" hidden></span><button class="gold" id="lang" type="button">अ/A</button><button class="gold" id="out" type="button" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2H2v12h4M7 8h7M11 5l3 3-3 3"/></svg></button></header>
+<main id="main" aria-live="polite"></main>
+<noscript>JavaScript is needed to sign in.</noscript>
+<script src="msal-browser.min.js"></script><script src="config.js"></script><script src="home.js"></script>
+</body>
+</html>
