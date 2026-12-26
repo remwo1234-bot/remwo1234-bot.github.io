@@ -1,0 +1,22 @@
+{
+ "name": "Om Sai 303 Review",
+ "short_name": "Om Sai 303 Revie",
+ "start_url": "/om-sai-303/review/",
+ "scope": "/om-sai-303/review/",
+ "id": "/om-sai-303/review/",
+ "display": "standalone",
+ "background_color": "#0f4a96",
+ "theme_color": "#0f4a96",
+ "icons": [
+  {
+   "src": "/om-sai-303/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/om-sai-303/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

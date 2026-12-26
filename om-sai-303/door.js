@@ -65,7 +65,10 @@ const nice = m => m.split('@')[0].split(/[._]/).map(w => w[0]?.toUpperCase() + w
 const user = { me: async () => ({ id: acc.username.toLowerCase(), name: acc.name, isOwner: owner() }), profiles: async ids => Object.fromEntries(ids.map(i => [i, { name: i === acc.username.toLowerCase() ? acc.name : nice(i) }])), search: async q => /^[\w.+-]+@[\w-]+\.[\w.]+$/.test(q.trim()) ? [{ id: q.trim().toLowerCase(), name: nice(q.trim()) }] : [] };
 const downloads = { async save({ filename, data }) { const a = document.createElement('a'); a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); } };
 
+const REVIEW = /\/review\/?$/.test(location.pathname);
 function start(html) {
+  if (REVIEW) { const n = (acc.name || nice(acc.username)).replace(/^\([^)]*\)\s*/, ''); window.__REVIEW = { by: n, mr: n }; }
+  html = html.replace('<head>', `<head><link rel="manifest" href="/om-sai-303/${REVIEW ? 'review/' : ''}manifest.json"><link rel="icon" href="/om-sai-303/icon-192.png"><meta name="theme-color" content="#0f4a96">`);
   window.claude = { use: async n => ({ db, assets, user, downloads })[n] || null };
   window.__spBlob = photo;
   const fix = () => document.querySelectorAll('img[src^="sp:"]').forEach(i => { const id = i.getAttribute('src').slice(3); i.removeAttribute('src'); photo(id).then(u => i.src = u, () => {}); });
