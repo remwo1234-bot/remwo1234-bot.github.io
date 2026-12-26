@@ -1,11 +1,12 @@
 // REMWO Apps home - settings. No password, amount or document belongs in this file.
 // To add an app: one line here. Who sees it is decided only by the SharePoint site's own permissions.
 window.HOME = {
-  version: '1.1',
+  version: '1.2',
   clientId: '86f71c37-9409-4485-8c32-43c8d774dc70',
   tenant: 'remwo.in',
   apps: [
     { path: 'kane-nagar-progress', siteId: 'remwo.sharepoint.com,164973ed-6b9b-4434-8524-0410fddbb5b8,ac4d0c30-7273-4247-8e53-168125bbe5d3', mr: 'काम प्रगती', en: 'Work progress' },
-    { path: 'om-sai-303', siteId: 'remwo.sharepoint.com,4f641514-0db6-4fd8-810d-a2de064f74ed,dfcc4ba6-ca0c-4ff5-9b61-2cc27d601fa0', mr: 'घराचे 3D नियोजन', en: '3D home planning' }
+    { path: 'om-sai-303', siteId: 'remwo.sharepoint.com,4f641514-0db6-4fd8-810d-a2de064f74ed,dfcc4ba6-ca0c-4ff5-9b61-2cc27d601fa0', mr: 'घराचे 3D नियोजन', en: '3D home planning' },
+    { path: 'lodge-bim', siteId: 'remwo.sharepoint.com,696873b1-193f-444c-87a0-46fa2227539c,dfcc4ba6-ca0c-4ff5-9b61-2cc27d601fa0', mr: 'लॉज BIM', en: 'Lodge BIM' }
   ]
 };
