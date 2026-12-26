@@ -7,6 +7,7 @@ window.DOOR = {
   appFile: '00 App/Om Sai Deep Jyoti 303 App.html',
   dataFolder: '09 App Data - Do Not Edit',
   photoFolder: '06 Site Question Photos',
+  voiceFolder: '08 Voice Suggestions',
   owners: ['ramesh.shingan@remwo.in'],
   refreshSeconds: 30
 };
