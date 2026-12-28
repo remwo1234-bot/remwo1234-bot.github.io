@@ -35,9 +35,12 @@ function start(html) {
     await app.initialize(); const r = await app.handleRedirectPromise(); acc = r?.account || app.getAllAccounts()[0];
     if (!acc) return show(t.title, t.lead, [t.signin, () => app.loginRedirect({ scopes: SCOPES }), 'gold big']);
     await call(`${SITE}?$select=id`);
-    const list = (await (await call(`${at(C.appFolder)}:/children?$select=id,name,file,lastModifiedDateTime&$top=200`)).json()).value.filter(f => f.file && /\.html?$/i.test(f.name)).sort((x, y) => x.lastModifiedDateTime < y.lastModifiedDateTime ? 1 : -1);
-    if (!list.length) return show(t.gone, '', [t.retry, again]);
-    start(await (await call(`${SITE}/drive/items/${encodeURIComponent(list[0].id)}/content`)).text());
+    const file = n => `${at(C.appFolder + '/' + n)}:/content`, m = await (await call(file('App Version.json'), { cache: 'no-store' })).json();
+    const parts = await Promise.all(m.parts.map(async p => { const b = await (await call(file('App Files/' + p.name))).arrayBuffer(); if (b.byteLength !== p.size) throw new Error('part size'); return b; }));
+    const raw = await new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    const sum = [...new Uint8Array(await crypto.subtle.digest('SHA-256', raw))].map(x => x.toString(16).padStart(2, '0')).join('');
+    if (sum !== m.sha256) throw new Error('app file check');
+    start(new TextDecoder().decode(raw));
   } catch (e) {
     if (e.status === 403 || e.status === 404) {
       const site = await call(`${SITE}?$select=id`).then(() => 1, () => 0);
