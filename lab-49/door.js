@@ -24,7 +24,28 @@ async function call(url, opt = {}) {
 }
 const enc = p => p.split('/').map(encodeURIComponent).join('/'), at = p => `${SITE}/drive/root:/${enc(p)}`;
 
+/* ---- what the app may do in this site: read, write, list and move its own files ---- */
+const kids = async p => { let u = `${at(p)}:/children?$select=id,name,eTag,file,lastModifiedDateTime&$top=200`, o = []; try { while (u) { const j = await (await call(u, { cache: 'no-store' })).json(); o.push(...j.value); u = j['@odata.nextLink']; } } catch (e) { if (e.status !== 404) throw e; } return o; };
+const SPX = {
+  get user() { return { name: acc.name || acc.username, id: acc.username.toLowerCase() }; },
+  list: async p => (await kids(p)).filter(f => f.file).map(f => ({ id: f.id, name: f.name, tag: f.eTag, at: Date.parse(f.lastModifiedDateTime) })),
+  // the tag is read before the content, so a newer content can only cause one more merge, never a lost change
+  async get(p) { try { const m = await (await call(`${at(p)}?$select=id,eTag`, { cache: 'no-store' })).json(); return { tag: m.eTag, json: await (await call(`${SITE}/drive/items/${m.id}/content`, { cache: 'no-store' })).json() }; } catch (e) { if (e.status === 404) return null; throw e; } },
+  // tag: '…' = only if unchanged, 'new' = only if it does not exist; answers null when somebody else was first
+  async put(p, body, tag) {
+    const h = { 'Content-Type': typeof body === 'string' ? 'application/json' : body.type || 'application/octet-stream' }; if (tag && tag !== 'new') h['If-Match'] = tag;
+    try { return (await (await call(`${at(p)}:/content${tag === 'new' ? '?@microsoft.graph.conflictBehavior=fail' : ''}`, { method: 'PUT', headers: h, body })).json()).eTag; }
+    catch (e) { if (tag && (e.status === 412 || e.status === 409)) return null; throw e; }
+  },
+  blob: async id => (await call(`${SITE}/drive/items/${encodeURIComponent(id)}/content`)).blob(),
+  async move(id, folder, name) {
+    const i = folder.lastIndexOf('/'), find = async () => (await (await call(`${at(folder)}?$select=id`)).json()).id; let to;
+    try { to = await find(); } catch (e) { if (e.status !== 404) throw e; await call(`${at(folder.slice(0, i))}:/children`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: folder.slice(i + 1), folder: {}, '@microsoft.graph.conflictBehavior': 'fail' }) }).catch(x => { if (x.status !== 409) throw x; }); to = await find(); }
+    await call(`${SITE}/drive/items/${encodeURIComponent(id)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ parentReference: { id: to }, name }) });
+  }
+};
 function start(html) {
+  window.SPX = SPX;
   html = html.replace('<head>', () => `<head><link rel="manifest" href="/lab-49/manifest.json"><link rel="icon" href="/lab-49/icon-192.png"><meta name="theme-color" content="#0f4a96"><meta name="robots" content="noindex,nofollow">`);
   document.open(); document.write(html); document.close();
 }
