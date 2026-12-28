@@ -1,0 +1,22 @@
+{
+ "name": "Lab 49 Studio",
+ "short_name": "Lab 49 Studio",
+ "start_url": "/lab-49/",
+ "scope": "/lab-49/",
+ "id": "/lab-49/",
+ "display": "standalone",
+ "background_color": "#0f4a96",
+ "theme_color": "#0f4a96",
+ "icons": [
+  {
+   "src": "/lab-49/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/lab-49/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
