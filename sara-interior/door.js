@@ -5,6 +5,7 @@ const T = {
   mr: { title: 'REMWO ॲप', lead: 'REMWO च्या Microsoft खात्याने sign in करा. SharePoint साइटची परवानगी असलेल्यांनाच ॲप उघडते.', signin: 'Microsoft ने sign in करा', load: 'ॲप उघडत आहे…', none: 'या खात्याला परवानगी नाही', ask: 'परवानगीसाठी Ramesh Shingan (REMWO) यांना सांगा. खाते:', gone: 'ॲपची फाइल SharePoint मध्ये सापडली नाही', err: 'ॲप उघडले नाही', retry: 'पुन्हा प्रयत्न करा', out: 'दुसऱ्या खात्याने sign in करा', home: 'सर्व ॲप्स' },
   en: { title: 'REMWO app', lead: 'Sign in with your REMWO Microsoft account. The app opens only for people who may open the SharePoint site.', signin: 'Sign in with Microsoft', load: 'Opening the app…', none: 'This account has no permission', ask: 'Ask Ramesh Shingan (REMWO) for access. Account:', gone: 'The app file was not found in SharePoint', err: 'The app did not open', retry: 'Try again', out: 'Sign in with another account', home: 'All apps' }
 };
+try { const i = new URLSearchParams(location.search).get('i'); if (/^[A-Z]-\d{3}$/.test(i || '')) sessionStorage.setItem('sara-i', i); } catch (e) {} // item asked for by a QR sticker, kept through the sign-in
 let lang = 'en', app, acc; try { lang = localStorage.getItem('sara-lang') === 'mr' ? 'mr' : 'en'; } catch (e) {}
 const t = T[lang]; document.documentElement.lang = lang; document.title = t.title;
 const show = (h, p, ...b) => { const m = $('#main'); m.replaceChildren(); for (const [k, x] of [['h1', h], ['p', p]]) if (x) { const e = document.createElement(k); e.textContent = x; m.append(e); } const r = document.createElement('div'); r.className = 'row'; for (const [x, f, c] of b) { const e = document.createElement('button'); e.type = 'button'; e.className = c || 'plain'; e.textContent = x; e.onclick = f; r.append(e); } m.append(r); };
@@ -62,7 +63,7 @@ const nice = m => m.split('@')[0].split(/[._]/).map(w => w[0]?.toUpperCase() + w
 const user = { me: async () => ({ id: acc.username.toLowerCase(), name: acc.name, isOwner: owner() }), profiles: async ids => Object.fromEntries(ids.map(i => [i, { name: i === acc.username.toLowerCase() ? acc.name : nice(i) }])), search: async q => /^[\w.+-]+@[\w-]+\.[\w.]+$/.test(q.trim()) ? [{ id: q.trim().toLowerCase(), name: nice(q.trim()) }] : [] };
 function start(html) {
   html = html.replace('<head>', () => '<head><link rel="manifest" href="/sara-interior/manifest.json"><link rel="icon" href="/sara-interior/icon-192.png"><meta name="theme-color" content="#0f4a96"><meta name="robots" content="noindex,nofollow">');
-  window.SARA_SP = { db, user, site: C.siteUrl };
+  window.SARA_SP = { db, user, site: C.siteUrl, reports: '00 App/reports', file: p => call(`${at(p)}:/content`) };
   document.open(); document.write(html); document.close();
   setInterval(() => { if (!document.hidden) Object.keys(cols).forEach(pull); }, C.refreshSeconds * 1000);
 }
