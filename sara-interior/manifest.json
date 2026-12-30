@@ -1,0 +1,22 @@
+{
+ "name": "Sara Interior Bank Branch",
+ "short_name": "Sara Interior",
+ "start_url": "/sara-interior/",
+ "scope": "/sara-interior/",
+ "id": "/sara-interior/",
+ "display": "standalone",
+ "background_color": "#0f4a96",
+ "theme_color": "#0f4a96",
+ "icons": [
+  {
+   "src": "/sara-interior/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/sara-interior/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
