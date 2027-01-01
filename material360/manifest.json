@@ -1,0 +1,22 @@
+{
+ "name": "REMWO Material360",
+ "short_name": "Material360",
+ "start_url": "/material360/",
+ "scope": "/material360/",
+ "id": "/material360/",
+ "display": "standalone",
+ "background_color": "#0f4a96",
+ "theme_color": "#0f4a96",
+ "icons": [
+  {
+   "src": "/material360/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/material360/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

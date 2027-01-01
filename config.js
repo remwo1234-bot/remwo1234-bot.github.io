@@ -1,7 +1,7 @@
 // REMWO Apps home - settings. No password, amount or document belongs in this file.
 // To add an app: one line here. Who sees it is decided only by the SharePoint site's own permissions.
 window.HOME = {
-  version: '1.4',
+  version: '1.5',
   clientId: '86f71c37-9409-4485-8c32-43c8d774dc70',
   tenant: 'remwo.in',
   apps: [
@@ -9,6 +9,7 @@ window.HOME = {
     { path: 'om-sai-303', siteId: 'remwo.sharepoint.com,4f641514-0db6-4fd8-810d-a2de064f74ed,dfcc4ba6-ca0c-4ff5-9b61-2cc27d601fa0', mr: 'घराचे 3D नियोजन', en: '3D home planning' },
     { path: 'lodge-bim', siteId: 'remwo.sharepoint.com,696873b1-193f-444c-87a0-46fa2227539c,dfcc4ba6-ca0c-4ff5-9b61-2cc27d601fa0', mr: 'लॉज BIM', en: 'Lodge BIM' },
     { path: 'lab-49', siteId: 'remwo.sharepoint.com,79c6a916-0bbb-4803-99ca-74cc72e92649,73a733dc-d0d9-496e-8c4e-646eeeb381b8', mr: 'लॅब MEP आणि BOQ', en: 'Lab MEP and BOQ' },
-    { path: 'sara-interior', siteId: 'remwo.sharepoint.com,d58fa770-6bd0-48e9-be7f-520cdeff22b8,73a733dc-d0d9-496e-8c4e-646eeeb381b8', mr: 'बँक शाखेचे 3D interior', en: 'Bank branch 3D interior' }
+    { path: 'sara-interior', siteId: 'remwo.sharepoint.com,d58fa770-6bd0-48e9-be7f-520cdeff22b8,73a733dc-d0d9-496e-8c4e-646eeeb381b8', mr: 'बँक शाखेचे 3D interior', en: 'Bank branch 3D interior' },
+    { path: 'material360', siteId: 'remwo.sharepoint.com,55a9ad9a-a302-4b45-9999-1f5b34c4bfac,73a733dc-d0d9-496e-8c4e-646eeeb381b8', mr: 'मटेरियल माहिती', en: 'Material library' }
   ]
 };
