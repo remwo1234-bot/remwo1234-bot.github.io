@@ -1,5 +1,7 @@
 # REMWO Apps
 
-Home page of remwoapps.in, version 1.6. Code only. Apps are shown after Microsoft sign-in, according to SharePoint permissions.
+Home page of remwoapps.in, version 1.7. Code only. Apps are shown after Microsoft sign-in, according to SharePoint permissions.
 
-`om-sai-303/`, `lodge-bim/`, `lab-49/`, `sara-interior/`, `material360/` and `tender-hub/` are only sign-in doors: the app file and all records stay in their private SharePoint site.
+`om-sai-303/`, `lodge-bim/`, `lab-49/`, `sara-interior/`, `sara-portal/`, `material360/` and `tender-hub/` are only sign-in doors: the app file and all records stay in their private SharePoint site.
+
+`sara-walkin/` is a private presentation for visitors. Its content file is locked and opens only with a QR code and PIN that are not kept here. Delete `view.bin` to close it.
